@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:A8Etapa3OGLYGP.ViewModels"
+    xmlns:models="clr-namespace:A8Etapa3OGLYGP.Models"
+    x:Class="A8Etapa3OGLYGP.MainPage"
+    x:DataType="vm:MainViewModel"
+    Title="Solicitudes">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Entry Placeholder="Nombre" Text="{Binding Current.Nombre}" />
+            <Entry Placeholder="CURP" Text="{Binding Current.Curp}" />
+            <Entry Placeholder="NSS" Text="{Binding Current.Nss}" />
+            <Editor Placeholder="Comentarios" HeightRequest="80" Text="{Binding Current.Comentarios}" />
+
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Nuevo" Command="{Binding NewCmd}" />
+                <Button Text="Guardar" Command="{Binding SaveCmd}" />
+                <Button Text="Actualizar" Command="{Binding UpdateCmd}" />
+                <Button Text="Eliminar" Command="{Binding DeleteCmd}" />
+            </HorizontalStackLayout>
+
+            <CollectionView ItemsSource="{Binding Items}" SelectionMode="Single"
+                SelectionChanged="OnSelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Solicitud">
+                        <Grid Padding="8">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Nombre}" FontAttributes="Bold" />
+                                <Label Text="{Binding Curp}" FontSize="12" />
+                                <Label Text="{Binding Nss}" FontSize="12" />
+                                <Label Text="{Binding FechaRegistro, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}" FontSize="10" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
